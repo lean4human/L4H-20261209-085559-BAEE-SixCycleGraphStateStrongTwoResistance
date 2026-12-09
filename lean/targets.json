@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085559-BAEE-SixCycleGraphStateStrongTwoResistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_6$ be the cycle on vertices $0,\\ldots,5$, with one qubit at each vertex. Its graph state $|C_6\\rangle$ is obtained by applying a controlled-$Z$ gate along each cyclic edge to $|+\\rangle^{\\otimes 6}$. Its computational-basis amplitudes are\n\n$$\n\\langle x\\mid C_6\\rangle=\\frac{1}{8}(-1)^{\\sum_{i=0}^{5}x_i x_{(i+1)\\bmod 6}},\n\\qquad x\\in\\{0,1\\}^6 .\n$$\n\nIs this state strongly 2-resistant? In other words, do all three conditions hold?\n\n1. The initial projector $\\rho=|C_6\\rangle\\langle C_6|$ is genuinely multipartite entangled.\n2. For every two-element set $J$ of vertices, the reduced state $\\operatorname{Tr}_{J}\\rho$ is genuinely multipartite entangled.\n3. For every three-element set $J$ of vertices, the reduced state $\\operatorname{Tr}_{J}\\rho$ is fully separable.",
+          "title": "Is the six-cycle graph state strongly 2-resistant?",
+          "value": "The question asks whether the guaranteed entanglement of the four surviving qubits in the six-cycle graph state is genuinely multipartite for every two-qubit loss."
+        },
+        "zh": {
+          "statement": "设 $C_6$ 为顶点标记为 $0,\\ldots,5$ 的六环，每个顶点对应一个量子比特。在 $|+\\rangle^{\\otimes 6}$ 上沿环的每条边施加一个受控 $Z$ 门，得到图态 $|C_6\\rangle$。其在计算基下的振幅为\n\n$$\n\\langle x\\mid C_6\\rangle=\\frac{1}{8}(-1)^{\\sum_{i=0}^{5}x_i x_{(i+1)\\bmod 6}},\n\\qquad x\\in\\{0,1\\}^6 .\n$$\n\n该图态是否具有强 2-抗性？即以下三个条件是否同时成立？\n\n1. 初始态的投影算子 $\\rho=|C_6\\rangle\\langle C_6|$ 具有真正的多体纠缠。\n2. 对每个含两个顶点的集合 $J$，约化态 $\\operatorname{Tr}_{J}\\rho$ 都具有真正的多体纠缠。\n3. 对每个含三个顶点的集合 $J$，约化态 $\\operatorname{Tr}_{J}\\rho$ 都完全可分。",
+          "title": "六环图态是否具有强 2-抗性？",
+          "value": "本题检验六环图态在失去任意两个量子比特后，原论文所保证的剩余四比特纠缠是否总是真正的多体纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zicheng Han",
+          "Wanchen Zhang",
+          "Xiande Zhang"
+        ],
+        "locator": "arXiv:2606.08561v1, §VIII (Discussion), p. 8, first open question, the C₆ clause with m = 2.",
+        "path": "README.md",
+        "prior_credit": "Han, Zhang and Zhang pose the strong 2-resistance question in §VIII and establish ordinary 2-resistance for the C₆ graph state in Proposition 4. The TrureTuring contributors give a biseparable decomposition for the loss of qubits 0 and 2, and formalize the negative answer to the strong 2-resistance question at the cited fixed revision.",
+        "revision": "e81ba1921c5bcb8ecd04fe0ebdb9037d5ce0b3b7",
+        "sha256": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006"
+      },
+      "state": "preparing",
+      "target_digest": "8f365ee02cc5236f579f36478e7c7ae658121b0342d412878c51495dde957b5c"
+    }
+  }
 }

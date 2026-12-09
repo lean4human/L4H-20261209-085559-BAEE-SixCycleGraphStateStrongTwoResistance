@@ -24,6 +24,30 @@
           "value": "本题检验六环图态在失去任意两个量子比特后，原论文所保证的剩余四比特纠缠是否总是真正的多体纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The wraparound edge from five to zero is included. Both required loss sizes occur on Fin 6. A nontrivial bipartition requires both sides to be nonempty and an empty mixture cannot sum to one.",
+        "correspondence": {
+          "conclusion": "The positive proposition is the conjunction of GME of the initial projector, GME after every two-vertex loss and full separability after every three-vertex loss.",
+          "correspondence": "The fixed Fin 6 bit configurations, cyclic phase and normalization describe the stated projector. PartialTrace sums over lost bits and the separability predicates express the corresponding density-factor decompositions entrywise.",
+          "definitions": "The cycle graph state uses the controlled-Z amplitudes of §II.B. The partial trace and full separability follow §II.A. Biseparability and the initial and marginal GME clauses follow reference [13], Eq. (3) and Definition 2, checked through their quotations at the fixed TrureTuring commit.",
+          "hypotheses": "The only state under consideration is the normalized six-cycle graph state, with one qubit per vertex. Both loss clauses quantify over vertex subsets of the required cardinality.",
+          "reviewer": "site-review-9z_7gJY1FZfURrTQhG8xF6h_8xb_KeLmlueyZPevGRs",
+          "scope": "This review covers the C₆ clause. The C₅ clause uses a different fixed state and loss number. Proposition 4 establishes ordinary 2-resistance and TrureTuring later refutes the strong claim.",
+          "source_statement": "The first question of arXiv:2606.08561v1, §VIII, p. 8, asks whether C₅ and C₆ give strong resistance for m = 1 and m = 2 respectively. This target covers the C₆, m = 2 clause."
+        },
+        "dependencies": "The target imports Mathlib CStarMatrix, Matrix.Order and Real.Sqrt. The normalization, matrix order, outer products, finite sums and finite products provide the mathematics of the frozen statement.",
+        "domains": "Qubits have computational-basis labels Bool. The vertex type is Fin 6, matrices are complex and loss sets are finite subsets. Convex mixture weights are real.",
+        "evidence": {
+          "audit_sha256": "7ef4512c4ca82ea0e018e011a6985f079492c7e23dace306d74e25462cf55690",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97d833969108a7f20f65a52f2d308891be847a3a23da4898019a28f78d470e63"
+        },
+        "nonvacuity": "The state has 64 amplitudes of modulus one eighth. Loss sets of sizes two and three exist, and the concrete loss of vertices zero and two gives a four-qubit marginal with a biseparable decomposition.",
+        "preparer": "site-publication-e81ba1921c5bcb8ecd04fe0ebdb9037d5ce0b3b7",
+        "reviewer": "site-review-9z_7gJY1FZfURrTQhG8xF6h_8xb_KeLmlueyZPevGRs",
+        "source_sha256": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006",
+        "target_digest": "8f365ee02cc5236f579f36478e7c7ae658121b0342d412878c51495dde957b5c"
+      },
       "source": {
         "authors": [
           "Zicheng Han",
@@ -36,7 +60,7 @@
         "revision": "e81ba1921c5bcb8ecd04fe0ebdb9037d5ce0b3b7",
         "sha256": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f365ee02cc5236f579f36478e7c7ae658121b0342d412878c51495dde957b5c"
     }
   }

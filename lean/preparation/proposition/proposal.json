@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_6$ be the cycle on vertices $0,\\ldots,5$, with one qubit at each vertex.",
+      "id": "fixed-six-cycle",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  CycleSixResistance.IsStrongResistant 2 (CycleSixResistance.cycleGraphState 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle x\\mid C_6\\rangle=\\frac{1}{8}(-1)^{\\sum_{i=0}^{5}x_i x_{(i+1)\\bmod 6}},\n\\qquad x\\in\\{0,1\\}^6 .",
+      "id": "cycle-amplitudes",
+      "lean_fragment": "(-1 : ℂ) ^ (∑ i : Fin n, (x i).toNat *\n    (x ⟨(i.val + 1) % n, Nat.mod_lt _ (NeZero.pos n)⟩).toNat) /\n    (Real.sqrt (2 ^ n) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All density operators are positive semidefinite and have trace one.",
+      "id": "density-operators",
+      "lean_fragment": "{ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{Tr}_{J}$ traces out the qubits in $J$.",
+      "id": "partial-trace",
+      "lean_fragment": "fun x y => ∑ z : J → Bool, ρ (CycleSixResistance.joinBits J z x) (CycleSixResistance.joinBits J z y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state is biseparable if it is a finite convex combination of tensor products of density operators across nontrivial bipartitions of its qubits. Each term can use its own bipartition.",
+      "id": "biseparability",
+      "lean_fragment": "∃ (k : ℕ) (p : Fin k → ℝ) (A : Fin k → Finset V)\n    (σ : (j : Fin k) → CycleSixResistance.DensityState (A j → Bool))\n    (τ : (j : Fin k) → CycleSixResistance.DensityState (↥((A j)ᶜ) → Bool)),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, (A j).Nonempty ∧ ((A j)ᶜ).Nonempty) ∧\n    ∀ x y, ρ x y = ∑ j, (p j : ℂ) *\n      (σ j).val (fun v => x v.val) (fun v => y v.val) *\n      (τ j).val (fun v => x v.val) (fun v => y v.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genuine multipartite entanglement means that no such decomposition exists.",
+      "id": "genuine-multipartite-entanglement",
+      "lean_fragment": "¬ CycleSixResistance.IsBiseparable ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Full separability means a finite convex combination of tensor products of single-qubit density operators.",
+      "id": "full-separability",
+      "lean_fragment": "∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → CycleSixResistance.DensityState Bool),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial projector $\\rho=|C_6\\rangle\\langle C_6|$ is genuinely multipartite entangled.",
+      "id": "initial-gme",
+      "lean_fragment": "CycleSixResistance.IsGME (Matrix.vecMulVec ψ (star ψ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every two-element set $J$ of vertices, the reduced state $\\operatorname{Tr}_{J}\\rho$ is genuinely multipartite entangled.",
+      "id": "two-loss-gme",
+      "lean_fragment": "∀ J : Finset (Fin n), J.card = m →\n    CycleSixResistance.IsGME (CycleSixResistance.partialTrace (Matrix.vecMulVec ψ (star ψ)) J)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every three-element set $J$ of vertices, the reduced state $\\operatorname{Tr}_{J}\\rho$ is fully separable.",
+      "id": "three-loss-full-separability",
+      "lean_fragment": "∀ J : Finset (Fin n), J.card = m + 1 →\n    CycleSixResistance.IsFullySeparable\n      (CycleSixResistance.partialTrace (Matrix.vecMulVec ψ (star ψ)) J)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e81ba1921c5bcb8ecd04fe0ebdb9037d5ce0b3b7",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the six-cycle state and records initial genuine multipartite entanglement, genuine multipartite entanglement after every two-qubit loss, and full separability after every three-qubit loss.",
+      "credit": "Zicheng Han, Wanchen Zhang and Xiande Zhang pose the C₆ clause in §VIII, p. 8, and establish ordinary 2-resistance in Proposition 4. Zhang, Han, Shi and Zhang supply the strong-resistance definition. TrureTuring contributors give the subsequent fixed-SHA Lean disproof.",
+      "motivation": "Proposition 4 yields ordinary 2-resistance of the six-cycle graph state. The Discussion asks whether the surviving four-qubit entanglement is genuinely multipartite after each pair of losses.",
+      "statement": "Let $C_6$ be the cycle on vertices $0,\\ldots,5$, with one qubit at each vertex. Its graph state $|C_6\\rangle$ is obtained by applying a controlled-$Z$ gate along each cyclic edge to $|+\\rangle^{\\otimes 6}$. Its computational-basis amplitudes are\n\n$$\n\\langle x\\mid C_6\\rangle=\\frac{1}{8}(-1)^{\\sum_{i=0}^{5}x_i x_{(i+1)\\bmod 6}},\n\\qquad x\\in\\{0,1\\}^6 .\n$$\n\nIs this state strongly 2-resistant? In other words, do all three conditions hold?\n\n1. The initial projector $\\rho=|C_6\\rangle\\langle C_6|$ is genuinely multipartite entangled.\n2. For every two-element set $J$ of vertices, the reduced state $\\operatorname{Tr}_{J}\\rho$ is genuinely multipartite entangled.\n3. For every three-element set $J$ of vertices, the reduced state $\\operatorname{Tr}_{J}\\rho$ is fully separable.",
+      "title": "Is the six-cycle graph state strongly 2-resistant?"
+    },
+    "zh": {
+      "contribution": "固定六环图态，要求初态具有真正多体纠缠、失去任意两个量子比特后仍有真正多体纠缠，并且失去任意三个量子比特后完全可分。",
+      "credit": "Zicheng Han、Wanchen Zhang 和 Xiande Zhang在论文第 VIII 节第 8 页提出六环子问，在命题 4 中确立普通 2-抗性。强抗性的定义见 Zhang、Han、Shi 和 Zhang 的论文。TrureTuring 贡献者在固定提交中给出 Lean 否证。",
+      "motivation": "命题 4 给出六环图态的普通 2-抗性。讨论节继续询问，失去任意两个量子比特后，剩余四比特的纠缠是否总是真正的多体纠缠。",
+      "statement": "设 $C_6$ 为顶点标记为 $0,\\ldots,5$ 的六环，每个顶点对应一个量子比特。在 $|+\\rangle^{\\otimes 6}$ 上沿环的每条边施加一个受控 $Z$ 门，得到图态 $|C_6\\rangle$。其在计算基下的振幅为\n\n$$\n\\langle x\\mid C_6\\rangle=\\frac{1}{8}(-1)^{\\sum_{i=0}^{5}x_i x_{(i+1)\\bmod 6}},\n\\qquad x\\in\\{0,1\\}^6 .\n$$\n\n该图态是否具有强 2-抗性？即以下三个条件是否同时成立？\n\n1. 初始态的投影算子 $\\rho=|C_6\\rangle\\langle C_6|$ 具有真正的多体纠缠。\n2. 对每个含两个顶点的集合 $J$，约化态 $\\operatorname{Tr}_{J}\\rho$ 都具有真正的多体纠缠。\n3. 对每个含三个顶点的集合 $J$，约化态 $\\operatorname{Tr}_{J}\\rho$ 都完全可分。",
+      "title": "六环图态是否具有强 2-抗性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085559-BAEE-SixCycleGraphStateStrongTwoResistance",
+  "review_scope": {
+    "boundary_cases": "The wraparound edge from five to zero is included. Both required loss sizes occur on Fin 6. A nontrivial bipartition requires both sides to be nonempty and an empty mixture cannot sum to one.",
+    "correspondence": {
+      "conclusion": "The positive proposition is the conjunction of GME of the initial projector, GME after every two-vertex loss and full separability after every three-vertex loss.",
+      "correspondence": "The fixed Fin 6 bit configurations, cyclic phase and normalization describe the stated projector. PartialTrace sums over lost bits and the separability predicates express the corresponding density-factor decompositions entrywise.",
+      "definitions": "The cycle graph state uses the controlled-Z amplitudes of §II.B. The partial trace and full separability follow §II.A. Biseparability and the initial and marginal GME clauses follow reference [13], Eq. (3) and Definition 2, checked through their quotations at the fixed TrureTuring commit.",
+      "hypotheses": "The only state under consideration is the normalized six-cycle graph state, with one qubit per vertex. Both loss clauses quantify over vertex subsets of the required cardinality.",
+      "reviewer": "site-review-9z_7gJY1FZfURrTQhG8xF6h_8xb_KeLmlueyZPevGRs",
+      "scope": "This review covers the C₆ clause. The C₅ clause uses a different fixed state and loss number. Proposition 4 establishes ordinary 2-resistance and TrureTuring later refutes the strong claim.",
+      "source_statement": "The first question of arXiv:2606.08561v1, §VIII, p. 8, asks whether C₅ and C₆ give strong resistance for m = 1 and m = 2 respectively. This target covers the C₆, m = 2 clause."
+    },
+    "dependencies": "The target imports Mathlib CStarMatrix, Matrix.Order and Real.Sqrt. The normalization, matrix order, outer products, finite sums and finite products provide the mathematics of the frozen statement.",
+    "domains": "Qubits have computational-basis labels Bool. The vertex type is Fin 6, matrices are complex and loss sets are finite subsets. Convex mixture weights are real.",
+    "nonvacuity": "The state has 64 amplitudes of modulus one eighth. Loss sets of sizes two and three exist, and the concrete loss of vertices zero and two gives a four-qubit marginal with a biseparable decomposition.",
+    "preparer": "site-publication-e81ba1921c5bcb8ecd04fe0ebdb9037d5ce0b3b7",
+    "reviewer": "site-review-9z_7gJY1FZfURrTQhG8xF6h_8xb_KeLmlueyZPevGRs",
+    "source_sha256": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006",
+    "target_digest": "8f365ee02cc5236f579f36478e7c7ae658121b0342d412878c51495dde957b5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zicheng Han",
+      "Wanchen Zhang",
+      "Xiande Zhang"
+    ],
+    "locator": "arXiv:2606.08561v1, §VIII (Discussion), p. 8, first open question, the C₆ clause with m = 2.",
+    "path": "README.md",
+    "prior_credit": "Han, Zhang and Zhang pose the strong 2-resistance question in §VIII and establish ordinary 2-resistance for the C₆ graph state in Proposition 4. The TrureTuring contributors give a biseparable decomposition for the loss of qubits 0 and 2, and formalize the negative answer to the strong 2-resistance question at the cited fixed revision.",
+    "revision": "e81ba1921c5bcb8ecd04fe0ebdb9037d5ce0b3b7",
+    "sha256": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006"
+  },
+  "source_digest": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006",
+  "sources": {
+    "README.md": {
+      "sha256": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A positive semidefinite complex matrix of trace one. -/\ndef CycleSixResistance.DensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- A convex combination of tensor products of single-qubit density states. -/\ndef CycleSixResistance.IsFullySeparable {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → CycleSixResistance.DensityState Bool),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)\n\n/-- A convex combination of products across nontrivial bipartitions, with a cut per term. -/\ndef CycleSixResistance.IsBiseparable {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (A : Fin k → Finset V)\n    (σ : (j : Fin k) → CycleSixResistance.DensityState (A j → Bool))\n    (τ : (j : Fin k) → CycleSixResistance.DensityState (↥((A j)ᶜ) → Bool)),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, (A j).Nonempty ∧ ((A j)ᶜ).Nonempty) ∧\n    ∀ x y, ρ x y = ∑ j, (p j : ℂ) *\n      (σ j).val (fun v => x v.val) (fun v => y v.val) *\n      (τ j).val (fun v => x v.val) (fun v => y v.val)\n\n/-- Genuine multipartite entanglement excludes every biseparable decomposition. -/\ndef CycleSixResistance.IsGME {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) : Prop :=\n  ¬ CycleSixResistance.IsBiseparable ρ\n\n/-- Recover the full configuration from the bits on the loss set and its complement. -/\ndef CycleSixResistance.joinBits {V : Type} [DecidableEq V] (J : Finset V)\n    (z : J → Bool) (x : {v : V // v ∉ J} → Bool) (v : V) : Bool :=\n  if h : v ∈ J then z ⟨v, h⟩ else x ⟨v, h⟩\n\n/-- Trace over the bits in the loss set. -/\nnoncomputable def CycleSixResistance.partialTrace {V : Type} [Fintype V] [DecidableEq V]\n    (ρ : Matrix (V → Bool) (V → Bool) ℂ) (J : Finset V) :\n    Matrix ({v : V // v ∉ J} → Bool) ({v : V // v ∉ J} → Bool) ℂ :=\n  fun x y => ∑ z : J → Bool, ρ (CycleSixResistance.joinBits J z x) (CycleSixResistance.joinBits J z y)\n\n/-- The normalized cycle graph-state amplitudes for `n ≥ 3` in the computational basis. -/\nnoncomputable def CycleSixResistance.cycleGraphState (n : ℕ) [NeZero n]\n    (x : Fin n → Bool) : ℂ :=\n  (-1 : ℂ) ^ (∑ i : Fin n, (x i).toNat *\n    (x ⟨(i.val + 1) % n, Nat.mod_lt _ (NeZero.pos n)⟩).toNat) /\n    (Real.sqrt (2 ^ n) : ℂ)\n\n/-- Initial GME, GME after any `m` losses, and full separability after any `m + 1` losses. -/\ndef CycleSixResistance.IsStrongResistant {n : ℕ} (m : ℕ) (ψ : (Fin n → Bool) → ℂ) : Prop :=\n  CycleSixResistance.IsGME (Matrix.vecMulVec ψ (star ψ)) ∧\n  (∀ J : Finset (Fin n), J.card = m →\n    CycleSixResistance.IsGME (CycleSixResistance.partialTrace (Matrix.vecMulVec ψ (star ψ)) J)) ∧\n  (∀ J : Finset (Fin n), J.card = m + 1 →\n    CycleSixResistance.IsFullySeparable\n      (CycleSixResistance.partialTrace (Matrix.vecMulVec ψ (star ψ)) J))\n\n/-- Han, Zhang and Zhang, arXiv:2606.08561v1, § VIII, p. 8, first question, C₆ clause. -/\ndef wishpool_target_prop : Prop :=\n  CycleSixResistance.IsStrongResistant 2 (CycleSixResistance.cycleGraphState 6)\n",
+    "state": "preparing",
+    "target_digest": "8f365ee02cc5236f579f36478e7c7ae658121b0342d412878c51495dde957b5c"
+  },
+  "target_id": "proposition"
+}

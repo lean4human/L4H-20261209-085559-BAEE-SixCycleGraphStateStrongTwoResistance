@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The fixed instantiation uses six vertices and two losses. The generic helpers also have inputs outside this instantiation.",
+      "clause": "fixed-six-cycle",
+      "conclusion": "The target registers the positive proposition that the graph state of C₆ is strongly 2-resistant.",
+      "definitions": "Fin 6 assigns exactly one label from zero through five to each qubit. IsStrongResistant receives m = 2.",
+      "dependencies": "The target specializes CycleSixResistance.IsStrongResistant to the explicit normalized vector from cycleGraphState.",
+      "hypotheses": "The graph and state are prescribed. There are no additional hypotheses on the six qubits or any chosen labeling parameters.",
+      "nonvacuity": "There are 64 computational-basis configurations and the closed, normalized amplitude vector is explicitly given.",
+      "quantifiers": "The target fixes one cycle graph state and one loss number. Universal quantification applies to loss subsets inside the predicate.",
+      "scope_and_credit": "This is the C₆ clause of the first open question by Zicheng Han, Wanchen Zhang and Xiande Zhang in §VIII, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor of vertex five is vertex zero by the remainder operation, so the closing edge is included once.",
+      "clause": "cycle-amplitudes",
+      "conclusion": "The initial plus-state amplitudes each acquire the corresponding controlled-Z phase. The normalization is one over sqrt(64), or one eighth.",
+      "definitions": "Bool.toNat gives the two computational-basis bits. Each edge contributes a sign of minus one exactly when both its bits are one.",
+      "dependencies": "Fin and natural-number remainder give the successor label. The square root is real and its value is cast to the complex amplitude field.",
+      "hypotheses": "The cyclic successor on Fin 6 enumerates the six edges of the simple six-cycle exactly once. Six satisfies NeZero.",
+      "nonvacuity": "The all-zero configuration has amplitude one eighth, and the sum of the 64 squared moduli is one.",
+      "quantifiers": "The phase formula assigns an amplitude to every function Fin 6 → Bool and sums over every cycle vertex.",
+      "scope_and_credit": "The amplitude formula specializes the controlled-Z construction of Han, Zhang and Zhang, §II.B, p. 2, to C₆.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness allows zero eigenvalues. Rank-one density operators qualify when their generating vector has unit norm.",
+      "clause": "density-operators",
+      "conclusion": "Exactly the positive semidefinite trace-one matrices can serve as density factors in the finite convex decompositions.",
+      "definitions": "The order on CStarMatrix expresses positive semidefiniteness, and Matrix.trace is the sum of diagonal entries.",
+      "dependencies": "Mathlib supplies complex CStarMatrix order and the standard matrix trace used in the density-state subtype.",
+      "hypotheses": "Every factor is square and complex with finite basis type. Membership in the subtype enforces positivity and trace one together.",
+      "nonvacuity": "For a qubit, the projector onto the computational basis state with bit zero has nonnegative quadratic form and trace one.",
+      "quantifiers": "Each factor in either separability predicate is independently chosen from the density-state subtype for its own finite basis.",
+      "scope_and_credit": "The density-state carrier implements the one-particle density operators in §II.A, p. 2, and the bipartite factors of reference [13], Eq. (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no lost vertices there is one empty bit assignment. In the two-loss and three-loss cases the sum has four and eight terms respectively.",
+      "clause": "partial-trace",
+      "conclusion": "Summing the diagonal entries in the lost subsystem yields the computational-basis matrix of the trace over J.",
+      "definitions": "JoinBits places the lost and retained bits at their original labels. The same lost assignment appears in the row and column.",
+      "dependencies": "The finite sum uses the Fintype instances of the loss configurations and the decidable membership test in joinBits.",
+      "hypotheses": "The loss set consists of distinct vertices. Row and column configurations use precisely the complementary subtype of vertices.",
+      "nonvacuity": "The set {0,2} gives four lost assignments and a reduced operator on the four surviving qubits {1,3,4,5}.",
+      "quantifiers": "For a fixed J and each retained row and column, the sum runs over all assignments of Boolean bits to J.",
+      "scope_and_credit": "The trace is over the lost subsystem as defined by Han, Zhang and Zhang in §II.A, p. 2, and by reference [13], Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum-to-one condition excludes a zero-term representation. The nonemptiness tests exclude a cut with an empty side, and repetitions of a valid cut are allowed.",
+      "clause": "biseparability",
+      "conclusion": "The existence of such a decomposition is exactly biseparability. A representation grouped by cuts and one flattened finite sum encode the same mixtures.",
+      "definitions": "The tensor product entry is the product of the two density-matrix entries on the restrictions of the row and column to the complementary sides.",
+      "dependencies": "Finset complement is taken within the surviving finite type V. Restriction by subtype projection identifies the tensor coordinates.",
+      "hypotheses": "The weights are nonnegative and sum to one. Both sides of each chosen cut are nonempty, and each factor belongs to the density-state subtype.",
+      "nonvacuity": "For the independent refutation, each of the four terms after losing {0,2} uses the valid cut {1} versus {3,4,5}.",
+      "quantifiers": "The number and weights of terms, the indexed cuts and both factors are existential. Their equality with the input is universal over all matrix entries.",
+      "scope_and_credit": "Reference [13], p. 2, Eq. (3) allows mixtures across bipartitions. The fixed TrureTuring Blueprint records the source wording and the flattening of the sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state may be separable across a cut and retain entanglement among qubits within one side. It still fails GME.",
+      "clause": "genuine-multipartite-entanglement",
+      "conclusion": "Producing one biseparable decomposition of a specific marginal suffices to refute GME for that marginal.",
+      "definitions": "IsGME means that the state is outside the set of biseparable states. Biseparability includes mixtures across distinct nontrivial cuts.",
+      "dependencies": "IsGME directly negates IsBiseparable and imposes no separate condition on which cuts may appear in its excluded witnesses.",
+      "hypotheses": "The input to IsGME here is either the normalized graph-state projector or one of its positive trace-one loss marginals.",
+      "nonvacuity": "The four-term fixed-cut decomposition after losing {0,2} is an explicit counterexample to GME in one of the relevant four-qubit marginals.",
+      "quantifiers": "The negation excludes every finite mixture and every choice of cut for each term in an attempted decomposition of the given state.",
+      "scope_and_credit": "Section VIII, p. 8, specifies genuine multipartite entanglement for strong resistance and cites [13, 17]. The precise decomposition comes from reference [13], Eq. (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no empty convex sum with weight one. The relevant instantiation has exactly three surviving vertices and hence three factors per term.",
+      "clause": "full-separability",
+      "conclusion": "Existence of the weighted product representation is full separability in the sense of the source.",
+      "definitions": "DensityState Bool represents a single-qubit density operator. The product of entries over all vertices represents the entire tensor product.",
+      "dependencies": "Finite products express tensor products in the chosen basis. Real weights are embedded into the complex matrix-entry field.",
+      "hypotheses": "Weights are real, nonnegative and sum to one. Every factor is positive semidefinite and trace one.",
+      "nonvacuity": "A product of three one-qubit computational-basis projectors needs just one mixture term with weight one.",
+      "quantifiers": "A witness chooses a finite term count and weights, and assigns a density matrix to every vertex in every term. The matrix identity holds for all row and column configurations.",
+      "scope_and_credit": "Han, Zhang and Zhang define full separability directly in §II.A, p. 2. The same predicate occurs in reference [13], Definition 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This conjunct tests the original six-qubit state with no loss. The two other conjuncts test actual reduced states.",
+      "clause": "initial-gme",
+      "conclusion": "The first conjunct asserts absence of a biseparable decomposition of that initial projector.",
+      "definitions": "Matrix.vecMulVec ψ (star ψ) is the outer product with entries ψ(x) times the complex conjugate of ψ(y).",
+      "dependencies": "The initial condition uses Mathlib’s complex conjugation and outer product and the target’s biseparability predicate.",
+      "hypotheses": "The amplitude vector has unit norm, so its outer product is a positive semidefinite projector of trace one.",
+      "nonvacuity": "The formula defines a nonzero vector of norm one and hence an actual quantum state to which the first conjunct applies.",
+      "quantifiers": "The first conjunct concerns the one fixed six-qubit input state before any particle is lost.",
+      "scope_and_credit": "Reference [13], p. 3, Definition 2 begins with a genuinely entangled state, which supplies this conjunct for the question in §VIII.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier covers both adjacent and nonadjacent losses. The particular nonadjacent pair {0,2} triggers the condition.",
+      "clause": "two-loss-gme",
+      "conclusion": "Every resulting four-qubit density operator is required to be genuinely multipartite entangled.",
+      "definitions": "The matrix being tested is obtained by tracing out J, so its domain represents the four surviving qubits.",
+      "dependencies": "The target composes the rank-one projector, its computational-basis partial trace and IsGME.",
+      "hypotheses": "Exactly the cardinality-two premise determines which loss sets enter this conjunct. Each subset contains distinct vertices.",
+      "nonvacuity": "The loss set {0,2} satisfies the cardinality antecedent and supplies the fixed theorem’s concrete failure of the required conclusion.",
+      "quantifiers": "With n = 6 and m = 2 the implication is required for all 15 two-element subsets of the six labels.",
+      "scope_and_credit": "This is condition 1 of reference [13], Definition 2, applied to the C₆, m = 2 clause of Han, Zhang and Zhang’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier covers consecutive and nonconsecutive triples. Each tested triple leaves exactly three sites.",
+      "clause": "three-loss-full-separability",
+      "conclusion": "The final conjunct requires a full separability witness for every such marginal, with a product of single-qubit factors in each term.",
+      "definitions": "Tracing out the selected triple leaves a density operator on a three-qubit configuration basis.",
+      "dependencies": "This conjunct combines the finite partial trace with the convex product predicate IsFullySeparable.",
+      "hypotheses": "The hypothesis is exactly cardinality m + 1, with J a subset of the original six vertex labels.",
+      "nonvacuity": "A triple such as {0,1,2} satisfies the premise and produces a marginal whose entries sum over the eight lost configurations.",
+      "quantifiers": "With n = 6 and m = 2 the implication covers every three-element subset, of which there are 20.",
+      "scope_and_credit": "This is condition 2 of reference [13], Definition 2. Proposition 4 of Han, Zhang and Zhang establishes the ordinary resistance of C₆, including this separability condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97d833969108a7f20f65a52f2d308891be847a3a23da4898019a28f78d470e63",
+  "repository": "lean4human/L4H-20261209-085559-BAEE-SixCycleGraphStateStrongTwoResistance",
+  "reviewer_operation": "site-review-9z_7gJY1FZfURrTQhG8xF6h_8xb_KeLmlueyZPevGRs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target describe the same unit six-cycle vector and its projector. The audit accounts for the loss trace, trace-one positivity of each factor, mixtures of products for both separability notions, the definition of genuine multipartite entanglement, and all three conditions of strong 2-resistance. The fixed positive claim is exactly the C₆, m = 2 half of the question in arXiv:2606.08561v1, §VIII, p. 8. Section II.A–B supplies the reduction and graph-state conventions. The definitions from reference [13] were checked through quotations of Eq. (3) and Definition 2 in the fixed TrureTuring sources.",
+  "source_digest": "d7f5c58f5c65a18685bc70c4bb2cf8acc2179d997188bfca9cad818241f51006",
+  "target_id": "proposition"
+}
